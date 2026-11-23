@@ -16,10 +16,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="사내 공지 · 2027 AI 업무 환경 도입 안내">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@2.0/nanumsquare.css">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
-body{font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;color:#1b2b2e;background:#eef6f5;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{font-family:"NanumSquare","나눔스퀘어",sans-serif;color:#1b2b2e;background:#eef6f5;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 .logo svg{width:62%;height:62%;display:block}
 .dl:focus-visible,.chip:focus-visible{outline:3px solid #239c8a;outline-offset:5px;border-radius:14px}
 mark{background:linear-gradient(transparent 58%,#bfeade 58%);color:inherit}
@@ -27,7 +28,7 @@ body::before{content:"";position:fixed;inset:-25%;z-index:-2;background:radial-g
 @keyframes mesh{0%{transform:translate(0,0) rotate(0) scale(1)}100%{transform:translate(5%,-4%) rotate(10deg) scale(1.12)}}
 .glass{background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border:1px solid rgba(255,255,255,.8);box-shadow:0 12px 40px rgba(30,80,90,.12)}
 
-body{font-family:"Pretendard Variable","Pretendard","SUIT Variable","SUIT","Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+body{font-family:"NanumSquare","나눔스퀘어",sans-serif}
 .page{height:100vh;display:grid;grid-template-rows:auto 1fr;gap:1vh;padding:3.6vh 4vw 3.4vh}
 header{display:flex;flex-direction:column;gap:1.4vh}
 .top{display:flex;justify-content:space-between;align-items:center;gap:2vw;animation:up .8s cubic-bezier(.2,.8,.2,1) backwards}
@@ -37,7 +38,7 @@ header .label{font-size:clamp(12px,1.6vh,15px);font-weight:700;letter-spacing:.0
 .tags{display:flex;gap:.4vw}
 .tags span{padding:.35em .9em;border-radius:99px;background:rgba(255,255,255,.75);border:1px solid rgba(31,154,136,.25);color:#1d8a7a;font-weight:700}
 .hero{display:flex;align-items:flex-end;gap:3.2vw}
-.yn{position:relative;font-family:"Segoe UI Variable Display","Segoe UI","Pretendard Variable","Pretendard",system-ui,sans-serif;font-size:clamp(84px,min(19.5vw,31vh),380px);font-weight:800;line-height:.78;letter-spacing:-.055em;margin-left:-.04em;background:linear-gradient(110deg,#168f7e 0%,#3cc2a8 30%,#8fd8ff 50%,#3cc2a8 70%,#168f7e 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:up .9s cubic-bezier(.2,.8,.2,1) .1s backwards,shine 7s ease-in-out 1.2s infinite}
+.yn{position:relative;font-family:"NanumSquare","나눔스퀘어",sans-serif;font-size:clamp(84px,min(19.5vw,31vh),380px);font-weight:800;line-height:.78;letter-spacing:-.055em;margin-left:-.04em;background:linear-gradient(110deg,#168f7e 0%,#3cc2a8 30%,#8fd8ff 50%,#3cc2a8 70%,#168f7e 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:up .9s cubic-bezier(.2,.8,.2,1) .1s backwards,shine 7s ease-in-out 1.2s infinite}
 .yn::after{content:attr(data-t);position:absolute;left:.05em;top:.05em;z-index:-1;color:transparent;-webkit-text-stroke:2px rgba(31,154,136,.22);background:none}
 @keyframes shine{0%,100%{background-position:100% 0}50%{background-position:0 0}}
 .copy{padding-bottom:.4vh;animation:up .9s cubic-bezier(.2,.8,.2,1) .25s backwards}
@@ -108,15 +109,15 @@ mark{background:linear-gradient(transparent 58%,#ffd8c8 58%)}
 .logo::after{transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
 .dl:hover .logo::after{transform:translateY(4px);animation:nudge .9s ease-in-out .35s infinite}
 @keyframes nudge{0%,100%{transform:translateY(4px)}50%{transform:translateY(9px)}}
-.ywrap{position:relative;display:block;flex:none;isolation:isolate;font-size:clamp(84px,min(19.5vw,31vh),380px)}.ywrap .yn{display:block;z-index:2}.yn::after{display:none!important}
-.ghost{position:absolute;left:.01em;top:.05em;z-index:0;font-family:"Segoe UI Variable Display","Segoe UI","Pretendard Variable","Pretendard",system-ui,sans-serif;font-size:1em;font-weight:800;line-height:.78;letter-spacing:-.055em;color:transparent;-webkit-text-stroke:2px color-mix(in srgb,#e0573f 26%,transparent);pointer-events:none;animation:up .9s cubic-bezier(.2,.8,.2,1) .1s backwards}
-.sheep{position:absolute;z-index:1;left:.616em;top:-.185em;width:.36em;filter:drop-shadow(0 10px 14px rgba(160,70,50,.16));animation:peek .9s cubic-bezier(.3,1.4,.5,1) 1s backwards,bob 4.2s ease-in-out 2s infinite;transform-origin:50% 100%;pointer-events:none}
-.sheep.s2{left:1.68em;top:-.166em;width:.34em;animation:peek .9s cubic-bezier(.3,1.4,.5,1) 1.3s backwards,doze 3.6s ease-in-out 2.4s infinite}
-.sheep.s3{left:1.926em;top:.375em;width:.32em;transform:rotate(20deg) scaleX(-1);transform-origin:50% 50%;animation:side .9s cubic-bezier(.3,1.4,.5,1) 1.6s backwards,sidepeek 5s ease-in-out 3s infinite}
+.ywrap{position:relative;display:block;flex:none;isolation:isolate;font-size:clamp(84px,min(19.5vw,31vh),380px)}.ywrap .yn{display:block;z-index:2;top:.11em}.yn::after{display:none!important}
+.ghost{position:absolute;left:.01em;top:.16em;z-index:0;font-family:"NanumSquare","나눔스퀘어",sans-serif;font-size:1em;font-weight:800;line-height:.78;letter-spacing:-.055em;color:transparent;-webkit-text-stroke:2px color-mix(in srgb,#e0573f 26%,transparent);pointer-events:none;animation:up .9s cubic-bezier(.2,.8,.2,1) .1s backwards}
+.sheep{position:absolute;z-index:1;left:.6625em;top:-.185em;width:.36em;filter:drop-shadow(0 10px 14px rgba(160,70,50,.16));animation:peek .9s cubic-bezier(.3,1.4,.5,1) 1s backwards,bob 4.2s ease-in-out 2s infinite;transform-origin:50% 100%;pointer-events:none}
+.sheep.s2{left:1.8075em;top:-.166em;width:.34em;animation:peek .9s cubic-bezier(.3,1.4,.5,1) 1.3s backwards,doze 3.6s ease-in-out 2.4s infinite}
+.sheep.s3{left:2.0689em;top:.375em;width:.32em;transform:rotate(20deg) scaleX(-1);transform-origin:50% 50%;animation:side .9s cubic-bezier(.3,1.4,.5,1) 1.6s backwards,sidepeek 5s ease-in-out 3s infinite}
 .grip{position:absolute;z-index:3;height:.032em;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,rgba(130,35,15,.42),rgba(130,35,15,0) 70%);pointer-events:none;animation:up .9s cubic-bezier(.2,.8,.2,1) 1s backwards}
-.grip.g1{left:.69em;top:.104em;width:.075em}.grip.g2{left:.834em;top:.096em;width:.075em}.grip.g3{left:1.78em;top:.101em;width:.15em}
+.grip.g1{left:.741em;top:.104em;width:.0795em}.grip.g2{left:.8937em;top:.096em;width:.0795em}.grip.g3{left:1.9137em;top:.101em;width:.159em}
 .hoof{position:absolute;z-index:4;width:.056em;height:.046em;border-radius:50% 50% 44% 44%/58% 58% 42% 42%;background:radial-gradient(circle at 38% 28%,#ffd3c3 0,#f6a088 45%,#e9785e 100%);box-shadow:0 .005em .007em rgba(140,40,20,.35),inset 0 -.005em .006em rgba(190,70,45,.35);pointer-events:none;animation:up .9s cubic-bezier(.2,.8,.2,1) 1s backwards}
-.hoof.h1{left:.6965em;top:.086em;rotate:-10deg}.hoof.h2{left:.8425em;top:.078em;rotate:8deg}.hoof.h3{left:1.7925em;top:.083em}.hoof.h4{left:1.8595em;top:.083em}
+.hoof.h1{left:.7478em;top:.086em;rotate:-10deg}.hoof.h2{left:.9027em;top:.078em;rotate:8deg}.hoof.h3{left:1.927em;top:.083em}.hoof.h4{left:1.9982em;top:.083em}
 @keyframes sidepeek{0%,100%{translate:0 0}45%,55%{translate:-12% 0}}
 @keyframes doze{0%,100%{translate:0 0}50%{translate:0 3%}}
 @keyframes side{from{translate:-40% 0;opacity:0}to{translate:0 0;opacity:1}}
@@ -126,7 +127,28 @@ mark{background:linear-gradient(transparent 58%,#ffd8c8 58%)}
 .tagline::before{flex:none}
 .card.first .obj{filter:drop-shadow(0 16px 20px rgba(160,70,50,.18))}
 @media (max-width:860px){.hero{margin-top:44px!important}.ywrap{font-size:112px}.card:nth-child(2) .obj{width:140px}}
+
+/* ---- 노션 등 임베드: PC 화면 그대로 축소 ---- */
+html.embed,html.embed body{height:100%;overflow:hidden}
+html.embed .page{display:none}
+.stage{position:fixed;left:50%;top:50%;width:1840px;height:940px;border:0;transform-origin:50% 50%;background:transparent}
 </style>
+<script>
+(function(){
+  var W=1840,H=940,embedded;
+  try{embedded=window.self!==window.top}catch(e){embedded=true}
+  if(!embedded||/[?&]stage=1/.test(location.search))return;
+  document.documentElement.className+=' embed';
+  addEventListener('DOMContentLoaded',function(){
+    var f=document.createElement('iframe');
+    f.className='stage';f.title='AI 업무 환경 도입 안내';
+    f.src=location.pathname+'?stage=1';
+    document.body.appendChild(f);
+    function fit(){var s=Math.min(innerWidth/W,innerHeight/H);f.style.transform='translate(-50%,-50%) scale('+s+')'}
+    fit();addEventListener('resize',fit);
+  });
+})();
+</script>
 </head>
 <body>
 <div class="page"><header><div class="top"><span class="label">사내 공지</span><div class="contact"><span>문의<b>AI 업무지원팀</b></span><span class="tags"><span>안미경</span><span>김태혁</span><span>이재성</span></span></div></div><div class="hero"><span class="ywrap"><span class="ghost" aria-hidden="true">2027</span><b class="yn" data-t="2027" aria-label="2027년">2027</b><img class="sheep" src="img/obj-sheep-peek.png" alt="" aria-hidden="true"><img class="sheep s2" src="img/obj-sheep-sleep.png" alt="" aria-hidden="true"><i class="grip g1"></i><i class="grip g2"></i><i class="grip g3"></i><i class="hoof h1"></i><i class="hoof h2"></i><i class="hoof h3"></i><i class="hoof h4"></i><img class="sheep s3" src="img/obj-sheep-side.png" alt="" aria-hidden="true"></span><div class="copy"><h1>AI 업무 환경<br><span>도입 안내</span></h1><p class="tagline"><span><b>1월부터</b> 전 직원 정식 사용</span></p></div></div></header><main class="cards"><section class="card glass first"><img class="obj" src="img/r1-pixel-bot.png" alt="" aria-hidden="true"><span class="num">01</span><h2>클로드 계정<br><mark>1인 1개</mark> 지급</h2><p>GPT 계정은 소수 인원이 보유하며 공용으로 사용합니다.</p><a class="dl" href="https://downloads.claude.ai/claude-science/latest/windows-x64.exe" target="_blank" rel="noopener noreferrer" aria-label="클로드 데스크톱 설치 파일 내려받기"><span class="logo"><svg aria-hidden="true" fill="#D97757" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Claude</title><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></span><span class="cap">PC에 설치하기<i aria-hidden="true">→</i></span></a></section><section class="card glass"><img class="obj" src="img/obj-cloud-folder.png" alt="" aria-hidden="true"><span class="num">02</span><h2>구글 워크스페이스로<br>사내 프로젝트 관리</h2><p>진행 중인 프로젝트는 워크스페이스에서 관리하고, 준공된 프로젝트는 사내 하드디스크에 보관합니다.</p><a class="dl" href="https://dl.google.com/drive-file-stream/GoogleDriveSetup.exe" target="_blank" rel="noopener noreferrer" aria-label="구글 드라이브 데스크톱 설치 파일 내려받기"><span class="logo"><svg aria-hidden="true" viewBox="0 0 87.3 78" xmlns="http://www.w3.org/2000/svg">
