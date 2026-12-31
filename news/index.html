@@ -78,4 +78,11 @@ document.addEventListener('visibilitychange',run);still.addEventListener('change
 // 표시 칸(가로 980, 세로 695 기준)에 맞춰 전체를 함께 늘리고 줄인다. 휴대폰 폭에서는 쓰지 않는다.
 const fit=()=>{const w=innerWidth,h=innerHeight,b=document.body,q=document.querySelector('.sheet');let z=w>700?Math.max(.7,Math.min(w/980,h/695)):1;for(let i=0;i<9;i++){b.style.zoom=z;q.style.minHeight=w>700?Math.floor(h/z-24)+'px':'';if(w<=700||z<=.7||document.documentElement.scrollHeight<=h)break;z=Math.max(.7,z*.97)}run()};
 pick(0);addEventListener('resize',fit);addEventListener('load',fit);fit();
-</script></body></html>
+</script><script>{
+// 2027 새해 인사: 먼저 15초 보여 준 뒤 소식으로 넘어간다. 내릴 때는 이 script 묶음과 newyear.html만 지우면 된다.
+const SEC=15,box=document.createElement('div'),f=document.createElement('iframe'),b=document.createElement('button'),sh=document.querySelector('.sheet');
+box.style.cssText='position:fixed;inset:0;z-index:9;background:#2348ae;transition:opacity .8s';f.src='newyear.html';f.title='2027 새해 인사';f.style.cssText='display:block;width:100%;height:100%;border:0';
+b.textContent='소식 보기';b.style.cssText='position:absolute;right:14px;bottom:14px;min-height:44px;padding:0 18px;border-radius:99px;background:#fff;color:#17357f;font:700 16px NanumSquare,"Malgun Gothic",sans-serif;box-shadow:0 2px 10px #0004';
+box.append(f,b);document.documentElement.append(box);sh.inert=true;let s=0;
+const end=()=>{clearInterval(t);sh.inert=false;box.style.opacity=0;box.style.pointerEvents='none';setTimeout(()=>box.remove(),900)},t=setInterval(()=>{if(!document.hidden&&++s>=SEC)end()},1000);b.onclick=end;
+}</script></body></html>
