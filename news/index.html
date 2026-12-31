@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>AI·엔지니어링 소식</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:dark;background:#000;color:#e8eef0;padding:12px;font:16px/1.5 Pretendard,"NanumSquare","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,p{margin:0}a{color:inherit;text-decoration:none}a:hover h1,a:hover h3{text-decoration:underline;text-underline-offset:4px}
+button{font:inherit;font-weight:700;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid #6fb4d2;outline-offset:2px}
+.sheet{border:2px solid #e8eef0;outline:1px solid #e8eef0;outline-offset:-8px;padding:16px 24px 18px;margin:auto;min-height:calc(100vh - 24px);display:flex;flex-direction:column}
+.bar{display:flex;justify-content:space-between;gap:10px}
+.tp button{padding:0 16px;border:1.5px solid #55646b;margin-right:6px}
+.tp button[aria-pressed=true]{background:#ffd42e;border-color:#ffd42e;color:#000}
+.ar button{width:44px;border:1.5px solid #ffd42e;color:#ffd42e;margin-left:6px}
+#h{min-height:113px;padding-top:8px}
+#h h1{font-size:45px;line-height:1.15;letter-spacing:-.045em;font-weight:900;color:#ffd42e;text-wrap:balance}
+#h p{font-size:17px;margin-top:4px}
+svg{display:block;width:100%;height:auto}
+.st{display:flex;border-top:1.5px solid #e8eef0}.st button{flex:1;padding:0;font-size:15px;min-height:36px}
+.st button[aria-pressed=true]{background:#ffd42e;color:#000}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin-top:10px;flex:1}.g>div{display:grid;grid-template-rows:auto repeat(var(--r),minmax(50px,auto))}
+.g h2{font-size:19px;line-height:1.3;padding:0 0 5px;border-bottom:2px solid #e8eef0}
+.g a{display:grid;grid-template-columns:50px minmax(0,1fr);gap:8px;padding:5px 4px;border-bottom:1px solid #3d4a50;font-size:17px;align-items:baseline;align-content:center}
+.g h3{font-size:18px;line-height:1.35;letter-spacing:-.05em}.g b{color:#8fcbe6}.g small{display:block;font-size:14.5px;line-height:1.4;color:#b7c5cb}
+.g a.on{background:#332a06}.g a.on b,.g a.on h3{color:#ffd42e}
+@media(max-width:700px){.sheet{padding:16px 14px}.g{grid-template-columns:minmax(0,1fr)}.g div+div{margin-top:14px}.st button{font-size:13px;letter-spacing:-.04em}.tp button{padding:0 11px}#h{min-height:150px}#h h1{font-size:30px}.sheet{min-height:0}.st button{min-height:44px}}
+</style></head><body><div class="sheet">
+<div class="bar"><div class="tp" id="tp"><button data-g="엔지니어링">엔지니어링</button><button data-g="AI">AI</button></div><div class="ar"><button id="pv" aria-label="이전 소식">←</button><button id="nx" aria-label="다음 소식">→</button></div></div>
+<div id="h" aria-live="polite"></div>
+<svg id="br" viewBox="0 0 900 98" aria-hidden="true"></svg><div class="st" id="st"></div><div class="g" id="g"></div></div>
+<script>
+const NEWS=[
+{g:'엔지니어링',d:'2026-12-26',t:'행안부, 지자체 적격심사 개정 수정안 제시',s:'품질평가는 1년 미루고 하도급관리계획은 예외를 두는 안입니다. 아직 확정 전입니다.',k:'검토 중',p:'MTN 머니투데이방송',u:'https://news.mtn.co.kr/article/2026122415065928432'},
+{g:'엔지니어링',d:'2026-12-20',t:'설계·감리 사전심사(PQ) 개선과제 15개 도출',s:'청년 기술인 가점과 영업정지 감점이 우선 과제입니다. 협회 연구 결과입니다.',k:'검토 중',p:'MTN 머니투데이방송',u:'https://news.mtn.co.kr/article/2026122000021418393'},
+{g:'AI',d:'2026-12-18',t:'AI 기본법 개정 공청회, 과태료 유예 연장은 미정',s:'규제 범위를 두고 산업계와 시민사회의 의견이 갈렸습니다.',k:'검토 중',p:'지디넷코리아',u:'https://zdnet.co.kr/view/?no=20261218171729'},
+{g:'AI',d:'2026-12-16',t:'클로드, 워드 수정 내용을 한곳에 모아 보여줌',s:'고친 부분을 하나씩 받아들이거나 되돌릴 수 있습니다.',k:'새 기능',p:'Anthropic',u:'https://claude.com/resources/articles/claude-for-microsoft-365-enterprise'},
+{g:'엔지니어링',d:'2026-12-15',t:'조달청, 2027년 설계심의위원 140명 공개',s:'조달청 턴키와 기술제안 입찰의 심의를 맡습니다.',k:'확정',p:'조달경제신문',u:'https://www.jodaleconomy.com/news/articleView.html?idxno=3784'},
+{g:'AI',d:'2026-12-10',t:'구글, 기업용 제미나이 에이전트 출시',s:'메일, 문서, 표를 오가는 작업을 이어서 처리합니다.',k:'새 기능',p:'AI타임스',u:'https://www.aitimes.com/news/articleView.html?idxno=218273'},
+{g:'AI',d:'2026-12-09',t:'AI가 읽는 건설기준, 2027년 상반기 무료 공개 계획',s:'도로, 교량, 터널 등 7개 분야의 설계값 검토에 쓸 수 있는 자료입니다.',k:'예정',p:'파이낸셜뉴스',u:'https://www.fnnews.com/news/202612081632253118'},
+{g:'엔지니어링',d:'2026-10-02',t:'도로설계기준(KDS 44 00 00) 일부 개정 고시',s:'배수시설 설계빈도, 지하차도 침수 검토, 비탈면 녹화, 방음시설 기준이 바뀝니다.',k:'설계기준',p:'대한전문건설신문',u:'https://www.koscaj.com/news/articleView.html?idxno=326812'},
+{g:'엔지니어링',d:'2026-09-11',t:'케이블교량 내진설계기준(KDS 24 17 12) 일부 개정',s:'9월 17일부터 시행 중입니다. 바뀐 조항은 원문 확인이 필요합니다.',k:'설계기준',p:'국가법령정보센터',u:'https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000284882'}
+].sort((a,b)=>b.d.localeCompare(a.d));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),md=d=>d.slice(5).split('-').map(Number).join('.');
+const link=(x,h,c='')=>`<a class="${c}" href="${esc(x.u)}" target="_blank" rel="noopener">${h}</a>`;
+const ENG=NEWS.filter(x=>x.g!=='AI'),AI=NEWS.filter(x=>x.g==='AI'),$=i=>document.getElementById(i);
+</script><script>{
+const L=(a,b,c,d)=>`<path d="M${a} ${b}L${c} ${d}" stroke="#6fb4d2" stroke-width=".9"/>`;let s='';
+for(const x of[290,610]){for(let i=1;i<=9;i++)for(const k of[-1,1])s+=L(x,8+i*3.4,x+k*i*17.3,58);s+=`<path d="M${x-4} 2h8l5 88h-18z" fill="#000" stroke="#e8eef0" stroke-width="1.8"/><path d="M${x-24} 90h48v7h-48z" fill="#e8eef0"/>`}
+s+='<path d="M0 58Q450 49 900 58v8Q450 57 0 66z" fill="#000" stroke="#e8eef0" stroke-width="1.8"/><path d="M0 66L70 66 112 88H230Q450 98 670 88H788L830 66 900 66" fill="none" stroke="#e8eef0" stroke-width="1.4"/><path d="M150 80H750" stroke="#6fb4d2" stroke-dasharray="14 6"/>';
+$('br').innerHTML=s;
+const last=NEWS.length-1;let n=0;
+$('st').innerHTML=NEWS.map((x,i)=>`<button data-n="${i}" aria-label="${esc(md(x.d)+' '+x.t)}">${md(x.d)}</button>`).reverse().join('');
+const tb=(t,a)=>`<div style="--r:${Math.max(ENG.length,AI.length)}"><h2>${t}</h2>`+a.map(x=>link(x,`<b>${md(x.d)}</b><div><h3>${esc(x.t)}</h3><small>${esc(x.k)} · ${esc(x.p)}</small></div>`,'n'+NEWS.indexOf(x))).join('')+'</div>';
+$('g').innerHTML=tb('엔지니어링',ENG)+tb('AI',AI);
+const pick=i=>{n=i;const x=NEWS[i];$('h').innerHTML=link(x,`<h1>${esc(x.t)}</h1>`)+`<p>${esc(x.s)}</p>`;
+for(const b of $('st').children)b.setAttribute('aria-pressed',+b.dataset.n===i);
+for(const b of $('tp').children)b.setAttribute('aria-pressed',b.dataset.g===x.g);
+document.querySelectorAll('.g a').forEach(a=>a.classList.toggle('on',a.classList.contains('n'+i)))};
+$('st').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.n)};
+$('tp').onclick=e=>{const b=e.target.closest('button');if(b)pick(NEWS.findIndex(x=>x.g===b.dataset.g))};
+$('nx').onclick=()=>pick(n===0?last:n-1);$('pv').onclick=()=>pick(n===last?0:n+1);pick(0);
+// 표시 칸(가로 980, 세로 695 기준)의 실제 크기에 맞춰 전체를 함께 늘리고 줄입니다. 휴대폰 폭에서는 쓰지 않습니다.
+const fit=()=>{const w=innerWidth,h=innerHeight,b=document.body,q=document.querySelector('.sheet');let z=w>700?Math.max(.7,Math.min(w/980,h/695)):1;for(let i=0;i<8;i++){b.style.zoom=z;q.style.minHeight=w>700?Math.floor(h/z-24)+'px':'';if(w<=700||z<=.7||document.documentElement.scrollHeight<=h)break;z=Math.max(.7,z*.97)}};
+addEventListener('resize',fit);addEventListener('load',fit);fit();
+}</script></body></html>
